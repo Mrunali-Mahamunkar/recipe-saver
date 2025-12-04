@@ -1,70 +1,106 @@
-# Getting Started with Create React App
+🍽️ Recipe Book App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple and elegant React Recipe Manager that lets you add, edit, delete, search, and paginate recipes, all while saving them to LocalStorage so your data never disappears on refresh.
 
-## Available Scripts
+🚀 Features
 
-In the project directory, you can run:
+✔ Add Recipes
+Create recipes with a title and ingredients.
 
-### `npm start`
+✔ Edit Recipes
+Modify existing recipes using a built-in edit form.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+✔ Delete Recipes
+Remove recipes instantly with a single click.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+✔ LocalStorage Support
+All recipes are saved in the browser using LocalStorage.
+Even after refresh or closing the browser — your data stays!
 
-### `npm test`
+✔ Search Recipes
+Search by recipe title or ingredients in real time.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+✔ Pagination
+Recipes are divided into pages for a clean and smooth browsing experience.
 
-### `npm run build`
+✔ Clean UI
+A simple and modern design built using pure CSS.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+📸 Screenshots
+ 
+ ![alt text](image.png)
+ ![alt text](image-1.png)
+ ![alt text](image-2.png)
+ ![alt text](image-3.png)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+📂 Project Structure
+src/
+│── App.js
+│── Recipe.css
+│── RecipeForm.js
+│── RecipeList.js
+│── index.js
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+🛠️ Technologies Used
 
-### `npm run eject`
+React.js
+JavaScript (ES6+)
+LocalStorage API
+CSS3
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+🧩 How It Works
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. LocalStorage Sync
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Data is loaded using:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+const [recipes, setRecipes] = useState(() => {
+  return JSON.parse(localStorage.getItem("recipes")) || [];
+});
 
-## Learn More
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Data is saved using:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+useEffect(() => {
+  localStorage.setItem("recipes", JSON.stringify(recipes));
+}, [recipes]);
 
-### Code Splitting
+2. Pagination Logic
+const indexOfLast = currentPage * recipesPerPage;
+const indexOfFirst = indexOfLast - recipesPerPage;
+const currentRecipes = filteredRecipes.slice(indexOfFirst, indexOfLast);
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+3. Search Filter
+const filteredRecipes = recipes.filter(recipe =>
+  recipe.title.toLowerCase().includes(search.toLowerCase()) ||
+  recipe.ingredients.toLowerCase().includes(search.toLowerCase())
+);
 
-### Analyzing the Bundle Size
+🧪 How to Run Locally
+Step 1 — Clone the Repo
+git clone https://github.com/your-username/your-repo-name.git
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Step 2 — Install Dependencies
+npm install
 
-### Making a Progressive Web App
+Step 3 — Start Development Server
+npm start
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
 
-### Advanced Configuration
+Your app will be live at:
+👉 http://localhost:3000/
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+📦 Build for Production
+npm run build
 
-### Deployment
+🌟 Future Enhancements (Optional)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Image upload for recipes
+Category filters (Breakfast, Lunch, Dinner)
+Dark mode
+Export/Import recipes
+Cloud sync with backend
 
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+🙌 Author
+Mrunali Mahamunkar
+Feel free to connect with me or open issues in this repository.
