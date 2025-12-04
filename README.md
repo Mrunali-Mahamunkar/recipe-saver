@@ -78,7 +78,7 @@ const filteredRecipes = recipes.filter(recipe =>
 
 🧪 How to Run Locally
 Step 1 — Clone the Repo
-git clone https://github.com/your-username/your-repo-name.git
+git clone https://github.com/Mrunali-Mahamunkar/recipe-saver.git
 
 Step 2 — Install Dependencies
 npm install
